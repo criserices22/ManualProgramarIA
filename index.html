@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Maestra: Creación de Páginas Interactivas y Simuladores con IA</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --tech-blue: #38bdf8;
+            --clinical-blue: #0ea5e9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --purple-tech: #8b5cf6;
+            --light-bg: #f8fafc;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --code-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #1e293b, #6b21a8);
+            color: white;
+            padding: 3.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            border-bottom: 4px solid var(--purple-tech);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.4rem;
+            letter-spacing: -0.05em;
+        }
+
+        header p {
+            margin: 0.75rem 0 0;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: var(--tech-blue);
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border-left: 6px solid var(--purple-tech);
+            border-right: 1px solid #e2e8f0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .fase-title { border-left-color: var(--success); }
+
+        .anatomy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .anatomy-item {
+            background: #f8fafc;
+            padding: 1.75rem;
+            border-radius: 12px;
+            border-top: 5px solid var(--primary);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .anatomy-item.html { border-top-color: #f97316; }
+        .anatomy-item.css { border-top-color: #3b82f6; }
+        .anatomy-item.js { border-top-color: #eab308; }
+
+        .prompt-box {
+            background-color: #faf5ff;
+            border: 2px dashed var(--purple-tech);
+            padding: 1.25rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #581c87;
+        }
+
+        .prompt-box::before {
+            content: "🤖 META-PROMPT GENÉRICO UNIVERSAL (Copia y usa para cualquier tema):";
+            display: block;
+            font-weight: bold;
+            font-style: normal;
+            color: #7e22ce;
+            margin-bottom: 0.5rem;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: #a78bfa;
+            padding: 1.25rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.88rem;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+            border: 1px solid #1e293b;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .steps-list { padding-left: 1.5rem; }
+        .steps-list li { margin-bottom: 0.75rem; font-size: 1.05rem; }
+
+        .mapa-codigo {
+            background: #fdf4ff;
+            border: 1px dashed #d946ef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            color: #4a044e;
+        }
+
+        .tabs-container {
+            margin-top: 2rem;
+        }
+
+        .tabs-buttons {
+            display: flex;
+            gap: 6px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding-bottom: 8px;
+        }
+
+        .tab-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #475569;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .tab-btn:hover {
+            background: #cbd5e1;
+            color: #1e293b;
+        }
+
+        .tab-btn.active {
+            background: var(--purple-tech);
+            color: white;
+            box-shadow: 0 -4px 12px rgba(139, 92, 246, 0.2);
+        }
+
+        .tab-content {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 2rem;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Manual Maestro de Programación con IA</h1>
+        <p>Aprende a diseñar simuladores interactivos modulares y entornos web con Inteligencia Artificial</p>
+<p>Autor: Cristopher Erices R. Enfermero</p>
+
+    </header>
+
+    <div class="container">
+
+        <!-- SECCIÓN 1: CONCEPTOS GENERALES -->
+        <div class="card">
+            <h2>1. Desarrollo Web (Concepto Básicos)</h2>
+            <p>Cualquier application interactiva, juego educativo o simulador funciona exactamente bajo el mismo sistema trinitario de tecnologías:</p>
+            
+            <div class="anatomy-grid">
+                <div class="anatomy-item html">
+                    <h3>HTML <span class="badge" style="background:#f97316">El Esqueleto</span></h3>
+                    <p><strong>Principio General:</strong> Organiza la data y el contenido estático. Estructura los títulos, los botones, los campos de entrada numérica y las tablas informativas fijas.</p>
+                </div>
+                <div class="anatomy-item css">
+                    <h3>CSS <span class="badge" style="background:#3b82f6">La Estética</span></h3>
+                    <p><strong>Principio General:</strong> Define el diseño visual. Controla la disposición espacial (layouts), sombras de tarjetas, animaciones dinámicas y la psicología cromática de alertas.</p>
+                </div>
+                <div class="anatomy-item js">
+                    <h3>JavaScript <span class="badge" style="background:#eab308; color:black">El Cerebro</span></h3>
+                    <p><strong>Principio General:</strong> Alberga los algoritmos y la interactividad. Realiza cálculos matemáticos, manipula el diseño en tiempo real y evalúa las decisiones del usuario.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: ESTRATEGIA DE CREATIVIDAD -->
+        <div class="card fase-title">
+            <h2>2. Plantilla de Prompts Universales para Crear Páginas</h2>
+            <p>El secreto para que una Inteligencia Artificial te genere una aplicación web interactiva espectacular sobre **cualquier materia o tema** es usar un prompt parametrizado. Copia y rellena este texto para tus próximos proyectos:</p>
+            
+            <div class="prompt-box">
+                "Actúa como un Diseñador de Software Educativo y Desarrollador Frontend Experto. Crea una aplicación web interactiva en un solo archivo index.html sobre [INSERTAR TU TEMA O DISCIPLINA]. Aplica un diseño estilo Dashboard moderno y llamativo con fondo oscuro (#0f172a), tarjetas individuales organizadas y tipografía sans-serif limpia. La página debe incluir de forma obligatoria: 1) Una sección de infografía interactiva donde el usuario haga clic en diferentes tarjetas temáticas y se despliegue información detallada abajo, 2) Una calculadora funcional basada en inputs numéricos que evalúe estados de forma lógica, 3) Un simulador interactivo visual o mini-juego que use barras de progreso para ver el impacto de una variable en tiempo real, y 4) Una batería interactiva de cuestionarios de opciones múltiples con retroalimentaciones inmediatas de correcto/incorrecto y un marcador de puntaje global."
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: EL LABORATORIO MODULAR REESTRUCTURADO -->
+        <div class="card" style="border-left-color: #6b21a8;">
+            <h2>3. 🚀 Laboratorio de Componentes (Instrucciones de Ensamblaje Paso a Paso)</h2>
+            <p>Abre el **Bloc de Notas** en tu computador. A continuación, simularemos cómo se le solicita el código a la IA sección por sección para construir la **Página (Simulador de HTA)**. Sigue las instrucciones de cada pestaña de manera ordenada e irás guardando los fragmentos. Al final obtendrás un archivo independiente funcional y completo:</p>
+            
+            <div class="tabs-container">
+                <div class="tabs-buttons">
+                    <button class="tab-btn active" onclick="openTab(event, 'pasoA')">Parte 1: Base e Infografía</button>
+                    <button class="tab-btn" onclick="openTab(event, 'pasoB')">Parte 2: PPA, LEDs y Fármacos</button>
+                    <button class="tab-btn" onclick="openTab(event, 'pasoC')">Parte 3: Juego Arteria y Metas</button>
+                    <button class="tab-btn" onclick="openTab(event, 'pasoQuiz')">Parte 4: Cuestionarios Flash</button>
+                    <button class="tab-btn" onclick="openTab(event, 'pasoD')" style="background:#d1fae5; color:#065f46;">🏁 Parte 5: Cerebro Lógico (Completo)</button>
+                    <button class="tab-btn" onclick="openTab(event, 'pasoG')" style="background:#fff3cd; color:#92400e;">🛠️ Edición Manual</button>
+                    <button class="tab-btn" onclick="openTab(event, 'pasoH')" style="background:#e0f2fe; color:#0369a1;">🌐 Publicación</button>
+                </div>
+
+                <!-- PARTE 1 -->
+                <div id="pasoA" class="tab-content active">
+                    <h3>Parte 1: Inicialización, Estilos Maestros (CSS) e Infografía Dinámica</h3>
+                    
+                    <div class="mapa-codigo">
+                        <strong>📌 Qué estás aprendiendo aquí (No programadores):</strong> Todo archivo web se abre con <code>&lt;html&gt;</code> y un bloque de estilos <code>&lt;style&gt;</code> que configura un entorno visual oscuro tipo pantalla médica. En el cuerpo, se distribuye la rejilla inicial para las tres tarjetas de presión arterial.
+                    </div>
+
+                    <p><strong>🛠️ Instrucción para la IA:</strong> "Por favor entrega el bloque inicial completo que configure las variables cromáticas, la maquetación del contenedor general y las tarjetas interactivas de la clasificación oficial de PA":</p>
+                    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Monitor Interactivo de HTA - Dashboard Clínico Avanzado&lt;/title&gt;
+    &lt;style&gt;
+        :root {
+            --bg-main: #0f172a; --bg-card: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8;
+            --border-color: #334155; --tech-blue: #38bdf8; --clinical-blue: #0ea5e9;
+            --success: #10b981; --warning: #f59e0b; --danger: #ef4444; --purple: #8b5cf6;
+        }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg-main); color: var(--text-main); padding: 25px; margin: 0; line-height: 1.5; }
+        .app-container { max-width: 950px; margin: auto; }
+        .app-card { background: var(--bg-card); border-radius: 14px; padding: 25px; margin-bottom: 25px; border: 1px solid var(--border-color); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.4); position: relative; overflow: hidden; }
+        h1, h2, h3 { color: var(--tech-blue); margin-top: 0; }
+        p { color: var(--text-muted); margin-bottom: 15px; }
+        .grid-cat { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 20px; }
+        .cat-box { padding: 20px; border-radius: 10px; text-align: center; font-weight: bold; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: all 0.2s; cursor: pointer; }
+        .cat-box:hover { transform: translateY(-3px); }
+        .info-desplegable { margin-top: 20px; padding: 18px; border-radius: 10px; background: var(--bg-main); border: 1px solid var(--border-color); display: none; animation: fadeIn 0.4s ease; }
+        input, select { padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-main); color: white; margin: 8px 0; width: 100%; box-sizing: border-box; font-size: 1rem; }
+        .grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 15px; }
+        button { padding: 14px 24px; background: var(--clinical-blue); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem; transition: all 0.2s; box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3); }
+        button:hover { background: #0284c7; transform: translateY(-1px); }
+        .led-panel { display: flex; justify-content: center; gap: 40px; margin-top: 25px; background: var(--bg-main); padding: 20px; border-radius: 10px; border: 1px solid var(--border-color); }
+        .led { width: 32px; height: 32px; background: #334155; border-radius: 50%; position: relative; transition: all 0.4s ease; }
+        .led span { position: absolute; top: 38px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: var(--text-muted); font-weight: bold; white-space: nowrap; }
+        .arteria-container { width: 100%; height: 50px; background: #ef4444; border-radius: 10px; position: relative; overflow: hidden; border: 2px solid #b91c1c; box-shadow: inset 0 2px 10px rgba(0,0,0,0.6); margin: 20px 0; }
+        .capa-grasa { width: 0%; height: 100%; background: linear-gradient(90deg, #facc15, #eab308); position: absolute; right: 0; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .texto-flujo { position: absolute; width: 100%; text-align: center; line-height: 50px; font-weight: bold; color: white; font-size: 0.95rem; text-shadow: 1px 1px 4px black; z-index: 2; }
+        .grid-organos { display: flex; gap: 20px; margin-top: 20px; text-align: center; }
+        .organo-card { background: var(--bg-main); padding: 20px; border-radius: 12px; flex: 1; border: 1px solid var(--border-color); transition: all 0.3s ease; }
+        .quiz-container { background: var(--bg-main); padding: 20px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 20px; }
+        .quiz-option { background: var(--bg-card); border: 1px solid var(--border-color); padding: 12px 18px; border-radius: 8px; margin-top: 10px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: space-between; }
+        .quiz-option:hover { border-color: var(--tech-blue); background: #24334d; }
+        .quiz-option.correct { background: #064e3b !important; border-color: var(--success) !important; color: #6ee7b7; }
+        .quiz-option.incorrect { background: #7f1d1d !important; border-color: var(--danger) !important; color: #fca5a5; }
+        .quiz-feedback { margin-top: 15px; padding: 12px; border-radius: 6px; font-weight: bold; display: none; line-height: 1.5; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="app-container"&gt;
+        &lt;div class="app-card" style="border-top: 4px solid var(--purple);"&gt;
+            &lt;h1&gt;❤️ Monitor Clínico e Interactivo de HTA&lt;/h1&gt;
+            &lt;p&gt;Herramienta interactiva y simulación computarizada de salud basada en las Guías Técnicas MINSAL / OMS.&lt;/p&gt;
+            &lt;h3 style="color: var(--purple);"&gt;📊 Infografía Dinámica: Clasificación Oficial (Haz clic en una tarjeta)&lt;/h3&gt;
+            &lt;div class="grid-cat"&gt;
+                &lt;div id="info-normal" class="cat-box" style="background:#064e3b; color:#10b981;" onclick="mostrarInfoClasificacion('normal')"&gt;&lt;span style="font-size: 1.5rem;"&gt;🟢&lt;/span&gt;&lt;br&gt;NORMOTENSIÓN&lt;br&gt;&amp;lt; 120 / 80 mmHg&lt;/div&gt;
+                &lt;div id="info-riesgo" class="cat-box" style="background:#78350f; color:#f59e0b;" onclick="mostrarInfoClasificacion('riesgo')"&gt;&lt;span style="font-size: 1.5rem;"&gt;🟡&lt;/span&gt;&lt;br&gt;PREHIPERTENSIÓN (RIESGO)&lt;br&gt;121-139 / 81-89 mmHg&lt;/div&gt;
+                &lt;div id="info-hta" class="cat-box" style="background:#7f1d1d; color:#ef4444;" onclick="mostrarInfoClasificacion('hta')"&gt;&lt;span style="font-size: 1.5rem;"&gt;🔴&lt;/span&gt;&lt;br&gt;HTA CONFIRMADA&lt;br&gt;&amp;ge; 140 / 90 mmHg&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div id="panel-detalle-clasificacion" class="info-desplegable"&gt;&lt;/div&gt;
+        &lt;/div&gt;</pre>
+                </div>
+
+                <!-- PARTE 2 -->
+                <div id="pasoB" class="tab-content">
+                    <h3>Parte 2: Módulo Calculadora PPA, Luces LED de Alerta y Algoritmo HEARTS</h3>
+                    
+                    <div class="mapa-codigo">
+                        <strong>📌 Qué estás aprendiendo aquí (No programadores):</strong> Los elementos <code>&lt;input type="number"&gt;</code> crean campos limpios para digitalizar las variables. El bloque de medicamentos y los círculos LED nacerán apagados en espera de la activación del cerebro analítico.
+                    </div>
+
+                    <p><strong>🛠️ Instrucción para la IA:</strong> "Continúa el archivo agregando de forma inmediata el segmento estructural de la calculadora de dos días y el letrero dinámico de fármacos":</p>
+                    <pre>        &lt;!-- MÓDULO 2: CALCULADORA CLÍNICA PPA --&gt;
+        &lt;div class="app-card" style="border-left: 5px solid var(--tech-blue);"&gt;
+            &lt;h2&gt;📊 Evaluador de Perfil de Presión Arterial (PPA)&lt;/h2&gt;
+            &lt;p&gt;Ingrese los registros tensionales del paciente correspondientes a dos mañanas diferentes para calcular el promedio regulatorio diagnóstica:&lt;/p&gt;
+            &lt;div class="grid-inputs"&gt;
+                &lt;div&gt;
+                    &lt;label style="font-weight:bold; color:var(--tech-blue);"&gt;🩺 CONTROL DÍA 1&lt;/label&gt;
+                    &lt;input type="number" id="s1" placeholder="Sistólica (Ej: 145)"&gt;
+                    &lt;input type="number" id="d1" placeholder="Diastólica (Ej: 95)"&gt;
+                &lt;/div&gt;
+                &lt;div&gt;
+                    &lt;label style="font-weight:bold; color:var(--tech-blue);"&gt;🩺 CONTROL DÍA 2&lt;/label&gt;
+                    &lt;input type="number" id="s2" placeholder="Sistólica (Ej: 139)"&gt;
+                    &lt;input type="number" id="d2" placeholder="Diastólica (Ej: 91)"&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;button onclick="calcularPPA()"&gt;🔍 Procesar Promedio y Activar Alertas&lt;/button&gt;
+            &lt;div class="led-panel"&gt;
+                &lt;div id="led-normal" class="led"&gt;&lt;span&gt;ESTABLE&lt;/span&gt;&lt;/div&gt;
+                &lt;div id="led-riesgo" class="led"&gt;&lt;span&gt;PREHIPERTENSIÓN&lt;/span&gt;&lt;/div&gt;
+                &lt;div id="led-alerta" class="led"&gt;&lt;span&gt;CRÍTICO HTA&lt;/span&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div id="res-ppa" style="margin-top:25px; padding:15px; border-radius:8px; display:none; font-weight:bold; border: 1px solid rgba(255,255,255,0.1);"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- MÓDULO 3: FARMACOTERAPIA DINÁMICA --&gt;
+        &lt;div class="app-card" style="border-left: 5px solid var(--success);"&gt;
+            &lt;h2 style="color:var(--success);"&gt;💊 Esquema Terapéutico Escalonado (Guías HEARTS)&lt;/h2&gt;
+            &lt;div id="esquema-medicacion" style="color:#cbd5e1; background: var(--bg-main); padding: 18px; border-radius: 8px; border: 1px solid var(--border-color); line-height: 1.7;"&gt;
+                Esperando el procesamiento de datos del PPA para determinar el algoritmo terapéutico farmacológico...
+            &lt;/div&gt;
+        &lt;/div&gt;</pre>
+                </div>
+
+                <!-- PARTE 3 -->
+                <div id="pasoC" class="tab-content">
+                    <h3>Parte 3: Juego Anatómico Dinámico de la Arteria Obstruida y Metas</h3>
+                    
+                    <div class="mapa-codigo">
+                        <strong>📌 Qué estás aprendiendo aquí (No programadores):</strong> Creas la barra contenedora de la arteria coronaria. Dentro, el bloque <code>id="placa-grasa"</code> iniciará con un ancho invisible del 0% para simular una arteria limpia que se irá rellenando.
+                    </div>
+
+                    <p><strong>🛠️ Instrucción para la IA:</strong> "Pega ahora el bloque técnico del simulador del vaso sanguíneo ocluido con grasa junto a las tarjetas reactivas de órganos diana":</p>
+                    <pre>        &lt;!-- MÓDULO 4: SIMULADOR ANATÓMICO (EL JUEGO/SIMULACIÓN) --&gt;
+        &lt;div class="app-card" style="border-left: 5px solid var(--danger);"&gt;
+            &lt;h2 style="color:var(--danger);"&gt;🫀 Simulador de Flujo: Formación de Placa de Ateroma&lt;/h2&gt;
+            &lt;p&gt;Agregue colesterol progresivamente para observar cómo disminuye la luz del vaso sanguíneo (lumen), comprometiendo críticamente la viabilidad celular de los órganos diana:&lt;/p&gt;
+            &lt;button onclick="inyectarGrasa()" style="background:var(--warning); color:var(--bg-main); margin-bottom:20px; font-weight: 800;"&gt;🟡 Dosificar / Inyectar Lípidos en la Arteria&lt;/button&gt;
+            &lt;div class="arteria-container"&gt;
+                &lt;div id="placa-grasa" class="capa-grasa"&gt;&lt;/div&gt;
+                &lt;div class="texto-flujo"&gt;LUMEN ARTERIAL INTERNO&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="grid-organos"&gt;
+                &lt;div id="org-corazon" class="organo-card"&gt;
+                    &lt;span style="font-size:2.5rem;"&gt;🫀&lt;/span&gt;
+                    &lt;h4 style="margin:8px 0;"&gt;SISTEMA CARDÍACO&lt;/h4&gt;
+                    &lt;p id="txt-corazon" style="font-size:0.85rem; margin:0;"&gt;Flujo coronario dentro de límites metabólicos normales.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div id="org-cerebro" class="organo-card"&gt;
+                    &lt;span style="font-size:2.5rem;"&gt;🧠&lt;/span&gt;
+                    &lt;h4 style="margin:8px 0;"&gt;EJE ENCEFÁLICO&lt;/h4&gt;
+                    &lt;p id="txt-cerebro" style="font-size:0.85rem; margin:0;"&gt;Perfusión cerebral óptima y simétrica.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- MÓDULO 5: METAS CLÍNICAS --&gt;
+        &lt;div class="app-card" style="border-left: 5px solid var(--warning);"&gt;
+            &lt;h2 style="color:var(--warning);"&gt;🎯 Estratificación RCV y Metas Clínicas&lt;/h2&gt;
+            &lt;select id="select-riesgo" onchange="evaluarMeta()"&gt;
+                &lt;option value=""&gt;-- Seleccione el Perfil Clínico del Paciente --&lt;/option&gt;
+                &lt;option value="alto"&gt;Riesgo Alto (Diabetes Mellitus, Enfermedad Renal Crónica o antecedentes de IAM/ACV)&lt;/option&gt;
+                &lt;option value="bajo"&gt;Riesgo Bajo / Moderado (Sin comorbilidades metabólicas mayores)&lt;/option&gt;
+            &lt;/select&gt;
+            &lt;div id="txt-meta" style="margin-top:15px; font-weight:bold; min-height: 20px; background: var(--bg-main); padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);"&gt;&lt;/div&gt;
+        &lt;/div&gt;</pre>
+                </div>
+
+                <!-- PARTE 4 (CUESTIONARIOS) -->
+                <div id="pasoQuiz" class="tab-content">
+                    <h3>Parte 4: Batería Completa Ampliada de Mini Cuestionarios</h3>
+                    
+                    <div class="mapa-codigo">
+                        <strong>📌 Qué estás aprendiendo aquí (No programadores):</strong> Las etiquetas distribuyen contenedores individuales para evaluaciones automatizadas de opción múltiple. Cada bloque tiene su propia caja invisible de retroalimentación (<code>quiz-feedback</code>).
+                    </div>
+
+                    <p><strong>🛠️ Instrucción para la IA:</strong> "Adiciona ahora la sección interactiva con los tres casos clínicos integrados y el marcador acumulativo de puntuación global":</p>
+                    <pre>        &lt;!-- MÓDULO 6: BATERÍA DE MINI CUESTIONARIOS INTERACTIVOS AMPLIADOS --&gt;
+        &lt;div class="app-card" style="border-top: 4px solid var(--clinical-blue);"&gt;
+            &lt;h2 style="color: var(--clinical-blue);"&gt;📝 Batería de Cuestionarios Clínicos Flash&lt;/h2&gt;
+            &lt;p&gt;Resuelva los casos planteados a continuación para comprobar sus destrezas diagnósticas y terapéuticas:&lt;/p&gt;
+            
+            &lt;div class="quiz-container"&gt;
+                &lt;strong style="color: var(--tech-blue);"&gt;Caso Clínico 1: Enfoque Diagnóstico Metabólico&lt;/strong&gt;
+                &lt;p style="margin-top:5px; font-size:0.95rem;"&gt;Paciente de 54 años, diabético tipo 2, acude con un perfil de presión promedio (PPA) consolidado de 136/84 mmHg. Según la evidencia analizada, ¿cuál es la conducta idónea?&lt;/p&gt;
+                &lt;div class="quiz-option q1" onclick="checkQuiz(this, 'q1', false, 'fb1')"&gt;&lt;span&gt;a) Se encuentra normotenso, no requiere intervención farmacológica ni cambios metabólicos.&lt;/span&gt;&lt;/div&gt;
+                &lt;div class="quiz-option q1" onclick="checkQuiz(this, 'q1', true, 'fb1')"&gt;&lt;span&gt;b) Al ser diabético (Riesgo Alto), su meta estricta es &amp;lt; 130/80 mmHg. Está fuera de rango y requiere tratamiento.&lt;/span&gt;&lt;/div&gt;
+                &lt;div class="quiz-option q1" onclick="checkQuiz(this, 'q1', false, 'fb1')"&gt;&lt;span&gt;c) Iniciar de inmediato terapia farmacológica intensiva con triple asociación a dosis máximas.&lt;/span&gt;&lt;/div&gt;
+                &lt;div id="fb1" class="quiz-feedback"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="quiz-container"&gt;
+                &lt;strong style="color: var(--tech-blue);"&gt;Caso Clínico 2: Farmacoterapia Inicial Escalonada&lt;/strong&gt;
+                &lt;p style="margin-top:5px; font-size:0.95rem;"&gt;Un paciente sin antecedentes mórbidos presenta un promedio de PPA de 146/92 mmHg. De acuerdo con el protocolo unificado HEARTS / OMS expuesto en el monitor, ¿cuál es el Paso 1 de inicio recomendado?&lt;/p&gt;
+                &lt;div class="quiz-option q2" onclick="checkQuiz(this, 'q2', false, 'fb2')"&gt;&lt;span&gt;a) Iniciar monoterapia con Hidroclorotiazida 25 mg en dosis única matutina.&lt;/span&gt;&lt;/div&gt;
+                &lt;div class="quiz-option q2" onclick="checkQuiz(this, 'q2', false, 'fb2')"&gt;&lt;span&gt;b) Indicar únicamente modificaciones del estilo de vida y dieta DASH durante 6 meses antes de fármacos.&lt;/span&gt;&lt;/div&gt;
+                &lt;div class="quiz-option q2" onclick="checkQuiz(this, 'q2', true, 'fb2')"&gt;&lt;span&gt;c) Terapia dual combinada en un solo comprimido: Losartán 50 mg + Amlodipino 5 mg.&lt;/span&gt;&lt;/div&gt;
+                &lt;div id="fb2" class="quiz-feedback"&gt;&lt;/div&gt;
+            &lt;/div>
+
+            &lt;div class="quiz-container"&gt;
+                &lt;strong style="color: var(--tech-blue);"&gt;Caso Clínico 3: Fisiopatología de Órganos Diana&lt;/strong&gt;
+                &lt;p style="margin-top:5px; font-size:0.95rem;"&gt;Durante la simulación de la arteria observó que al llegar al 100% de oclusión por placa de ateroma se gatillan fallas destructivas masivas. ¿Qué mecanismo hemodinámico causa un ACV de origen isquémico en pacientes con HTA?&lt;/p&gt;
+                &lt;div class="quiz-option q3" onclick="checkQuiz(this, 'q3', true, 'fb3')"&gt;&lt;span&gt;a) La oclusión/taponamiento de una arteria cerebral debido a picos de tensión descontrolados o ateromas.&lt;/span&gt;&lt;/div&gt;
+                &lt;div class="quiz-option q3" onclick="checkQuiz(this, 'q3', false, 'fb3')"&gt;&lt;span&gt;b) La disminución súbita e inexplicable de la resistencia periférica vascular a nivel del encéfalo.&lt;/span&gt;&lt;/div&gt;
+                &lt;div class="quiz-option q3" onclick="checkQuiz(this, 'q3', false, 'fb3')"&gt;&lt;span&gt;c) El aumento fisiológico del flujo sanguíneo cerebral simétrico que hiper-oxigena el parénquima.&lt;/span&gt;&lt;/div&gt;
+                &lt;div id="fb3" class="quiz-feedback"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            
+            &lt;div style="text-align: right; font-weight: bold; color: var(--success); font-size: 1.1rem; margin-top: 10px;"&gt;
+                🎯 Marcador Global: &lt;span id="quiz-score"&gt;0&lt;/span&gt; / 3 Aciertos
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt; &lt;!-- Cierre formal del app-container --&gt;</pre>
+                </div>
+
+                <!-- PASO 5 (CEREBRO COMPLETADO CON LITERALES REPARADOS) -->
+                <div id="pasoD" class="tab-content">
+                    <h3>Paso 5: Lógica de Control (JavaScript) y Cierre Oficial</h3>
+                    
+                    <div class="mapa-codigo">
+                        <strong>📌 Qué estás aprendiendo aquí (No programadores):</strong> Las funciones JavaScript inyectan dinámicamente resplandores en los LEDs (<code>boxShadow</code>), ensanchan paulatinamente la capa lipídica en tramos de 25% y alteran las propiedades del DOM para colorear de rojo los órganos dañados por la crisis hipertensiva.
+                    </div>
+
+                    <p><strong>🛠️ Instrucción para la IA:</strong> "Para finalizar, entrega el bloque algorítmico completo de JavaScript junto con las etiquetas de cierre formales del cuerpo de la aplicación":</p>
+                    <pre>    &lt;script&gt;
+        var respuestasCorrectas = 0; var preguntasRespondidas = { q1: false, q2: false, q3: false };
+
+        function mostrarInfoClasificacion(tipo) {
+            var panel = document.getElementById('panel-detalle-clasificacion'); panel.style.display = "block";
+            if(tipo === 'normal') { panel.style.borderColor = "#10b981"; panel.innerHTML = "&lt;h4 style='color:#10b981; margin:0 0 8px 0;'&gt;📝 Parámetros Clínicos: NORMOTENSIÓN&lt;/h4&gt;&lt;p style='color:#f8fafc; margin:0; font-size:0.9rem;'&gt;&lt;strong&gt;Estado Endotelial:&lt;/strong&gt; Vasos sanos, elásticos y con flujo laminar libre de turbulencias metabólicas.&lt;br&gt;&lt;strong&gt;Conducta MINSAL:&lt;/strong&gt; No requiere fármacos. Fomentar prevención primaria. Mantener control rutinario anual mediante el EMP.&lt;/p&gt;"; }
+            else if(tipo === 'riesgo') { panel.style.borderColor = "#f59e0b"; panel.innerHTML = "&lt;h4 style='color:#f59e0b; margin:0 0 8px 0;'&gt;📝 Parámetros Clínicos: PREHIPERTENSIÓN (RIESGO)&lt;/h4&gt;&lt;p style='color:#f8fafc; margin:0; font-size:0.9rem;'&gt;&lt;strong&gt;Estado Endotelial:&lt;/strong&gt; Sobrecarga tensional incipiente. El endotelio comienza a perder distensibilidad.&lt;br&gt;&lt;strong&gt;Conducta MINSAL:&lt;/strong&gt; Implementación obligatoria de intervenciones no farmacológicas intensivas: Dieta DASH (sal &amp;lt;2g al día) y actividad física. Control en 3 meses.&lt;/p&gt;"; }
+            else if(tipo === 'hta') { panel.style.borderColor = "#ef4444"; panel.innerHTML = "&lt;h4 style='color:#ef4444; margin:0 0 8px 0;'&gt;📝 Parámetros Clínicos: HIPERTENSIÓN ARTERIAL CONFIRMADA&lt;/h4&gt;&lt;p style='color:#f8fafc; margin:0; font-size:0.9rem;'&gt;&lt;strong&gt;Estado Endotelial:&lt;/strong&gt; Estrés por cizallamiento crónico severo. Remodelado vascular patológico que acarrea ateroesclerosis acelerada.&lt;br&gt;&lt;strong&gt;Conducta MINSAL:&lt;/strong&gt; Ingreso obligatorio al Programa de Salud Cardiovascular (PSCV) e inicio de protocolo farmacológico unificado HEARTS.&lt;/p&gt;"; }
+        }
+
+        function calcularPPA() {
+            var s1 = parseInt(document.getElementById('s1').value); var d1 = parseInt(document.getElementById('d1').value);
+            var s2 = parseInt(document.getElementById('s2').value); var d2 = parseInt(document.getElementById('d2').value);
+            var r = document.getElementById('res-ppa'); var box = document.getElementById('esquema-medicacion');
+            var lNorm = document.getElementById('led-normal'); var lRies = document.getElementById('led-riesgo'); var lAler = document.getElementById('led-alerta');
+            
+            if(!s1 || !d1 || !s2 || !d2) { alert("Ingrese todos los valores."); return; }
+            var promS = (s1 + s2) / 2; var promD = (d1 + d2) / 2; r.style.display = "block";
+            lNorm.style.background = "#334155"; lNorm.style.boxShadow = "none"; lRies.style.background = "#334155"; lRies.style.boxShadow = "none"; lAler.style.background = "#334155"; lAler.style.boxShadow = "none";
+            
+            if(promS &gt;= 140 || promD &gt;= 90) {
+                lAler.style.background = "#ef4444"; lAler.style.boxShadow = "0 0 20px #ef4444, 0 0 40px #ef4444";
+                r.style.background = "#5c1d1d"; r.style.color = "#fca5a5"; r.innerHTML = "🚨 PROMEDIO PPA: " + promS + "/" + promD + " mmHg. Sospecha confirmada de HTA. Derivar a PSCV.";
+                box.innerHTML = "[PASO 1 - HEARTS]: Terapia dual combinada en 1 comprimido: Losartán 50mg + Amlodipino 5mg diario.&lt;br&gt;&lt;br&gt;[PASO 2 - Titulación]: Ajustar a las 4 semanas a Losartán 100mg + Amlodipino 10mg si persiste fuera de meta.";
+            } else if((promS &gt; 120 && promS &lt;= 139) || (promD &gt; 80 && promD &lt;= 89)) {
+                lRies.style.background = "#f59e0b"; lRies.style.boxShadow = "0 0 20px #f59e0b, 0 0 40px #f59e0b";
+                r.style.background = "#451a03"; r.style.color = "#fed7aa"; r.innerHTML = "🟡 PROMEDIO PPA: " + promS + "/" + promD + " mmHg. Alerta de Prehipertensión.";
+                box.innerHTML = "Conducta Inmediata: Modificaciones de estilo de vida intensivas (Sal &amp;lt; 2g al día, ejercicio aeróbico regular) y reevaluar en 3 meses.";
+            } else {
+                lNorm.style.background = "#10b981"; lNorm.style.boxShadow = "0 0 20px #10b981, 0 0 40px #10b981";
+                r.style.background = "#14532d"; r.style.color = "#6ee7b7"; r.innerHTML = "🟢 PROMEDIO PPA: " + promS + "/" + promD + " mmHg. Presión arterial óptima.";
+                box.innerHTML = "🟢 Mantener pautas generales cardiosaludables y control preventivo anual rutinario.";
+            }
+        }
+
+        var porcentajeGrasa = 0;
+        function inyectarGrasa() {
+            porcentajeGrasa += 25; if(porcentajeGrasa &gt; 100) porcentajeGrasa = 0;
+            document.getElementById('placa-grasa').style.width = porcentajeGrasa + "%";
+            var corazon = document.getElementById('org-corazon'); var cerebro = document.getElementById('org-cerebro');
+            var txtCorazon = document.getElementById('txt-corazon'); var txtCerebro = document.getElementById('txt-cerebro');
+            
+            if(porcentajeGrasa === 0) {
+                corazon.style.background = "var(--bg-main)"; corazon.style.borderColor = "var(--border-color)"; cerebro.style.background = "var(--bg-main)"; cerebro.style.borderColor = "var(--border-color)";
+                txtCorazon.innerHTML = "Flujo coronario normal."; txtCerebro.innerHTML = "Perfusión cerebral óptima.";
+            } else if(porcentajeGrasa === 25 || porcentajeGrasa === 50) {
+                corazon.style.background = "#334155"; cerebro.style.background = "#334155";
+                txtCorazon.innerHTML = "⚠️ Formación de estría grasa arterial periférica."; txtCerebro.innerHTML = "⚠️ Pérdida de elasticidad por flujo turbulento.";
+            } else if(porcentajeGrasa === 75) {
+                corazon.style.background = "#7c2d12"; corazon.style.borderColor = "var(--warning)"; txtCorazon.innerHTML = "🚨 ISQUEMIA EN PROGRESO: Disminución drástica de oxígeno miocárdico.";
+            } else if(porcentajeGrasa === 100) {
+                corazon.style.background = "#7f1d1d"; corazon.style.borderColor = "var(--danger)"; cerebro.style.background = "#7f1d1d"; cerebro.style.borderColor = "var(--danger)";
+                txtCorazon.innerHTML = "💥 INFARTO AGUDO AL MIOCARDIO: Oclusión total coronaria. Necrosis tisular celular.";
+                txtCerebro.innerHTML = "💥 ACCIDENTE CEREBROVASCULAR (ACV): Oclusión arterial isquémica encefálica por pico de presión descontrolada.";
+            }
+        }
+
+        function evaluarMeta() {
+            var seleccion = document.getElementById('select-riesgo').value; var areaTexto = document.getElementById('txt-meta');
+            if(seleccion === "alto") areaTexto.innerHTML = "🎯 META EXIGIDA: &lt;strong style='color:var(--danger);'&gt;&amp;lt; 130 / 80 mmHg&lt;/strong&gt;.&lt;br&gt;Control intensivo obligatorio para detener el avance de daño orgánico macro y microvascular.";
+            else if(seleccion === "bajo") areaTexto.innerHTML = "🎯 META ESTÁNDAR: &lt;strong style='color:var(--success);'&gt;&amp;lt; 140 / 90 mmHg&lt;/strong&gt;.&lt;br&gt;Umbral regular para preservar la estabilidad funcional general de órganos diana.";
+            else areaTexto.innerHTML = "";
+        }
+
+        function checkQuiz(elemento, clasePregunta, esCorrecto, idFeedback) {
+            if(preguntasRespondidas[clasePregunta]) return;
+            var opciones = document.getElementsByClassName(clasePregunta); var feedback = document.getElementById(idFeedback);
+            for(var i=0; i &lt; opciones.length; i++) opciones[i].style.pointerEvents = "none";
+            preguntasRespondidas[clasePregunta] = true; feedback.style.display = "block";
+            
+            if(esCorrecto) {
+                elemento.classList.add('correct'); feedback.style.background = "#064e3b"; feedback.style.color = "#6ee7b7"; respuestasCorrectas++;
+                document.getElementById('quiz-score').innerText = respuestasCorrectas;
+                if(clasePregunta === 'q1') feedback.innerHTML = "🎉 ¡Excelente! La diabetes clasifica al paciente en Riesgo Cardiovascular Alto, exigiendo metas estrictas (&amp;lt; 130/80 mmHg).";
+                if(clasePregunta === 'q2') feedback.innerHTML = "🎉 ¡Perfecto! Las guías HEARTS recomiendan comenzar con terapia dual combinada (IECA/ARAII + BCC) en un solo comprimido.";
+                if(clasePregunta === 'q3') feedback.innerHTML = "🎉 ¡Extraordinario! El ACV isquémico se produce cuando la acumulación crítica de la placa de ateroma ocluye por completo el vaso cerebral.";
+            } else {
+                elemento.classList.add('incorrect'); feedback.style.background = "#7f1d1d"; feedback.style.color = "#fca5a5";
+                if(clasePregunta === 'q1') feedback.innerHTML = "❌ Incorrecto. Por diabetes entra en Riesgo Alto, la meta exigida es la alternativa B (&amp;lt; 130/80 mmHg).";
+                if(clasePregunta === 'q2') feedback.innerHTML = "❌ Incorrecto. Retrasar fármacos eleva el riesgo de infartos. El protocolo exige el Paso 1 Combinado (Alternativa C).";
+                if(clasePregunta === 'q3') feedback.innerHTML = "❌ Incorrecto. El ACV isquémico se origina por el taponamiento y corte abrupto del oxígeno tisular en el cerebro (Alternativa A).";
+            }
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                </div>
+
+                <!-- PASO G -->
+                <div id="pasoG" class="tab-content">
+                    <h3>🛠 Guía Didáctica: Modificaciones Manuales sin Saber Programar</h3>
+                    <p>Este código modular está codificado para ser transformado con total libertad en tu Bloc de Notas basándote en este mapa organizativo:</p>
+                    <div style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; padding:20px; border-radius:8px; line-height: 1.8;">
+                        <ul>
+                            <li><strong>Modificar Preguntas o Enunciados:</strong> Desplázate al Bloque de Cuestionarios (Parte 4), localiza las etiquetas de texto directo (como <code>&lt;span&gt;a) Se encuentra...&lt;/span&gt;</code>) y reescribe los enunciados.</li>
+                            <li><strong>Alterar Colores de Fondo:</strong> En la sección superior del CSS (Parte 1), localiza los colores hexadecimales principales. Cambiar <code>--bg-main: #0f172a;</code> por <code>#111827</code> te dará un tono negro espacial industrial profundo.</li>
+                            <li><strong>Clonar la lógica a otra Patología (Ej: Diabetes):</strong> Cambia los rangos matemáticos en JavaScript, reemplaza los inputs de mmHg por mg/dL e instruye a la IA para reescribir los órganos blanco a Retinopatía y Nefropatía Diabética.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- PASO H -->
+                <div id="pasoH" class="tab-content">
+                    <h3>🌐 Publicación de la Aplicación en Internet de Forma Gratuita</h3>
+                    <p>Para transformar tus archivos del Bloc de Notas en un enlace web público que funcione en cualquier dispositivo móvil o tablet, sigue este protocolo:</p>
+                    <ol class="steps-list" style="color: #1e293b;">
+                        <li><strong>Renombrar Archivo:</strong> Tu código unificado de la Página debe guardarse obligatoriamente con el nombre exacto de <strong><code>index.html</code></strong> (todo en minúsculas).</li>
+                        <li><strong>Subir a GitHub:</strong> Regístrate gratis en <a href="https://github.com" target="_blank" style="color:var(--purple-tech); font-weight:bold;">github.com</a>, crea un repositorio <strong>Público</strong> y arrastra tu archivo mediante la opción <em>"Upload an existing file"</em>.</li>
+                        <li><strong>Desplegar Servidor:</strong> Entra a <strong>Settings > Pages</strong> dentro de tu repositorio, selecciona la rama <strong>main</strong> y haz clic en <strong>Save</strong>. ¡Tu link interactivo estará en línea en un par de minutos!</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+
+</body>
+</html>
